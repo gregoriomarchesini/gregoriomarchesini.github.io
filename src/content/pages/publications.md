@@ -30,7 +30,7 @@ See [Google Scholar](https://scholar.google.com/citations?user=XMflop0AAAAJ) for
   year: 2023
   doi: https://doi.org/10.3847/PSJ/acaf7f
   arxiv: https://arxiv.org/abs/2301.05583
-  preview-todo: /assets/img/publication_preview/
+  preview:  /assets/img/publication_preview/lyman_alpha.png
 
 ## Conference Papers
 
@@ -50,7 +50,7 @@ See [Google Scholar](https://scholar.google.com/citations?user=XMflop0AAAAJ) for
   doi: https://doi.org/10.23919/ACC60939.2024.10644859
   ieee: https://ieeexplore.ieee.org/document/10644859
   arxiv: https://arxiv.org/abs/2402.17585
-  preview-todo: /assets/img/publication_preview/
+  preview: /assets/img/publication_preview/communication_constraints_1.png
 
 - title: Corridor MPC for Multi-Agent Inspection of Orbiting Structures
   authors: **G. Marchesini**, P. Roque, and D. V. Dimarogonas
@@ -59,7 +59,7 @@ See [Google Scholar](https://scholar.google.com/citations?user=XMflop0AAAAJ) for
   doi: https://doi.org/10.1109/CDC49753.2023.10383291
   ieee: https://ieeexplore.ieee.org/document/10383291
   arxiv: https://arxiv.org/abs/2402.17596
-  preview-todo: /assets/img/publication_preview/
+  preview: /assets/img/publication_preview/PaperCMPCImage.png
 
 ## Preprints
 
@@ -68,21 +68,21 @@ See [Google Scholar](https://scholar.google.com/citations?user=XMflop0AAAAJ) for
   venue: Preprint
   year: 2026
   arxiv: https://arxiv.org/abs/2606.13479
-  preview-todo: /assets/img/publication_preview/
+  preview: /assets/img/publication_preview/reactive_redistribution.png
 
 - title: Marinarium: A Modular Experimental Facility for Reproducible Maritime and Space-Analog Field Robotics
   authors: I. Torroba, D. Dorner, V. N. Fernandez-Ayala, M. Kartasev, J. Verhagen, E. Krantz, **G. Marchesini**, et al.
   venue: Preprint
   year: 2026
   arxiv: https://arxiv.org/abs/2602.23053
-  preview-todo: /assets/img/publication_preview/
+  preview: /assets/img/publication_preview/marinarium.png
 
 - title: SymAware: A Software Development Framework for Trustworthy Multi-Agent Systems with Situational Awareness
   authors: E. Casablanca, Z. Zhang, **G. Marchesini**, S. Haesaert, D. V. Dimarogonas, and S. Soudjani
   venue: Preprint
   year: 2024
   arxiv: https://arxiv.org/abs/2409.14833
-  preview-todo: /assets/img/publication_preview/
+  preview: /assets/img/publication_preview/symaware.png
 
 ## Theses
 

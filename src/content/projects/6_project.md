@@ -6,7 +6,7 @@ slug: 5_project
 img: /assets/img/publication_preview/stomp_image_small_a.png
 order: 1
 student: Laura Rocio Marques Aguilar
-company: ABB
+company: [ABB](https://www.abb.com/global/en/areas/robotics), Västerås
 ---
 
 Specifying complex, time-constrained manipulation tasks for robotic manipulators typically demands specialized expertise, which increases barriers to entry for nonexpert robot programmers or operators. This work presents the Speech to Motion Planner (SToMP), an end-to-end pipeline that bridges unstructured natural language and physically executed trajectories for robotic manipulators.

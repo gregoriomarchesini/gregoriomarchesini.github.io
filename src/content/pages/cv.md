@@ -31,6 +31,11 @@ title: Curriculum Vitae
 ## Work
 
 - period: 2022 – 2023
+  role: AOCS Engineer
+  org: Rocket Factory Ausburg
+  description: Development of software tools for orbital flyght simulation and manouvering for the RFA1. 
+
+- period: 2022 – 2023
   role: Research Assistant
   org: KTH, Dept. of Space and Plasma Physics
   description: Analysis of Lyman Alpha radiation features from Ganymede, Neptune and Uranus under Prof. Lorenz Roth.
@@ -38,7 +43,7 @@ title: Curriculum Vitae
 - period: 2021
   role: AOCS Engineer
   org: MIST Satellite
-  description: Implemented calibration algorithms for the on-board magnetometer.
+  description: Implemented calibration algorithms for the on-board magnetometer system.
 
 - period: 2020
   role: Internship
