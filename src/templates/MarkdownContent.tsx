@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import { renderMarkdown } from "@/lib/markdown";
+import { useMemo, type MouseEvent } from "react";
+import { renderMarkdown, youTubeIframe } from "@/lib/markdown";
 
 interface MarkdownContentProps {
   content: string;
@@ -8,6 +8,14 @@ interface MarkdownContentProps {
 
 const MarkdownContent = ({ content, className = "" }: MarkdownContentProps) => {
   const html = useMemo(() => renderMarkdown(content), [content]);
+
+  /** Swaps a video thumbnail for the real YouTube player on click. */
+  const playVideo = (event: MouseEvent<HTMLDivElement>) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>("[data-youtube-id]");
+    if (!button) return;
+
+    button.outerHTML = youTubeIframe(button.dataset.youtubeId ?? "", button.dataset.youtubeTitle ?? "");
+  };
 
   return (
     <div
@@ -35,6 +43,7 @@ const MarkdownContent = ({ content, className = "" }: MarkdownContentProps) => {
         [&_.chip-grid]:my-6 [&_.chip-grid]:flex [&_.chip-grid]:flex-wrap [&_.chip-grid]:gap-3
         [&_.chip]:inline-flex [&_.chip]:rounded-full [&_.chip]:bg-primary/10 [&_.chip]:px-4 [&_.chip]:py-2 [&_.chip]:text-sm [&_.chip]:font-medium [&_.chip]:text-primary
         dark:prose-invert ${className}`}
+      onClick={playVideo}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

@@ -48,16 +48,6 @@ driving http://localhost:8080 (10 routes)
 
 Screenshots → `.claude/skills/run-site/screenshots/` (wiped each run, gitignored).
 
-**Known failure on a clean tree** (as of 2026-07-20) — you did not cause this:
-
-```
-✗ 1 failure(s):
-  /blog/2025/movies-clips  HTTP 404  /vi/Wey8nauEyA4I/hqdefault.jpg
-```
-
-`src/content/blog/2025/movies-clips.md:27` has a 12-character YouTube ID with a
-trailing `I`; the real ID is `Wey8nauEyA4`. Drop the `I` and the run goes green.
-
 | invocation | what it does |
 |---|---|
 | `driver.mjs --serve` | starts vite, walks all routes, stops vite |
@@ -92,7 +82,7 @@ Useless headless — nothing opens a window. Use the driver.
 ## Build and test
 
 ```bash
-npm run build       # → dist/, ~2s
+npm run build       # → dist/: client bundle, then SSR bundle, then scripts/prerender.mjs writes one .html per route
 npx tsc --noEmit    # vite build does NOT typecheck; run this separately
 npm run test        # vitest, 2 files / 8 tests
 npm run lint        # 5 errors, 7 warnings — ALL pre-existing, see Gotchas
@@ -109,6 +99,15 @@ npm run lint        # 5 errors, 7 warnings — ALL pre-existing, see Gotchas
   driver was the only thing that caught it, reporting
   `PAGEERROR Missing required frontmatter field: venue`. **After editing anything
   under `src/content/`, run the driver.** This is the main reason this skill exists.
+- **Production pages are prerendered and hydrated; dev is client-rendered.** A
+  hydration mismatch (invalid nesting such as `<a>` inside `<a>`, or output that
+  differs between server and browser) only shows up against the built site:
+  `npm run build && npx vite preview --port 4173 &` then
+  `SITE_ORIGIN=http://localhost:4173 node .claude/skills/run-site/driver.mjs`.
+  It reports as `Minified React error #418/#423`.
+- **Images go through `scripts/responsive-images.ts`** (a Vite plugin): sources in
+  `public/assets/img/`, generated WebP copies in git-ignored
+  `public/assets/img-opt/`, looked up via `responsiveImage()` in `src/lib/images.ts`.
 - **Dev server is on port 8080**, not Vite's default 5173 (`vite.config.ts`).
 - **`npm run build` does not typecheck.** It's `vite build` alone. Run
   `npx tsc --noEmit` if types matter.

@@ -10,6 +10,9 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+
+# Resized images, generated from public/assets/img by scripts/responsive-images.ts
+public/assets/img-opt
 *.local
 
 # Editor directories and files

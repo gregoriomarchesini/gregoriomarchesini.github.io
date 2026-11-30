@@ -1,35 +1,23 @@
-import { motion } from "framer-motion";
+import FadeUp from "@/components/FadeUp";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { blogPosts } from "@/content/collections";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.08, duration: 0.45, ease: "easeOut" as const },
-  }),
-};
-
 const Blog = () => (
   <Layout>
     <section className="container py-16 md:py-24 max-w-3xl">
-      <motion.h1 initial="hidden" animate="visible" custom={0} variants={fadeUp} className="text-4xl font-bold mb-2">
+      <FadeUp as="h1" i={0} className="text-4xl font-bold mb-2">
         Blog
-      </motion.h1>
-      <motion.p initial="hidden" animate="visible" custom={1} variants={fadeUp} className="text-muted-foreground font-body italic mb-12">
+      </FadeUp>
+      <FadeUp as="p" i={1} className="text-muted-foreground font-body italic mb-12">
         Not all those who wonder are lost…
-      </motion.p>
+      </FadeUp>
 
       <div className="space-y-8">
         {blogPosts.map((post, i) => (
-          <motion.div
+          <FadeUp
             key={post.title}
-            initial="hidden"
-            animate="visible"
-            custom={i + 2}
-            variants={fadeUp}
+            i={i + 2}
           >
             <Link
               to={`/blog/${post.year}/${post.slug}`}
@@ -49,7 +37,7 @@ const Blog = () => (
                 ))}
               </div>
             </Link>
-          </motion.div>
+          </FadeUp>
         ))}
       </div>
     </section>

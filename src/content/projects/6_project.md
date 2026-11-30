@@ -2,7 +2,7 @@
 title: SToMP: Speech To Motion Planning for an Industrial Manipulator under LLM-Generated STL
 subtitle: thesis project
 category: thesis
-slug: 5_project
+slug: 6_project
 img: /assets/img/publication_preview/stomp_image_small_a.png
 order: 1
 student: Laura Rocio Marques Aguilar

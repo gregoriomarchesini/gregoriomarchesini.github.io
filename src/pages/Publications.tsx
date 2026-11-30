@@ -1,21 +1,11 @@
-import { motion } from "framer-motion";
+import FadeUp from "@/components/FadeUp";
 import { FileText, ExternalLink } from "lucide-react";
 import Layout from "@/components/Layout";
 import { publicationsPage } from "@/content/collections";
+import { responsiveImage } from "@/lib/images";
 import InlineMarkdown from "@/templates/InlineMarkdown";
 
 const { title, intro, groups } = publicationsPage;
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    // Capped: the list is long enough that an uncapped stagger would leave the
-    // last entries blank for over a second after load.
-    transition: { delay: Math.min(i, 8) * 0.08, duration: 0.45, ease: "easeOut" as const },
-  }),
-};
 
 /**
  * First stagger slot of each group, so the fade-in stays continuous across
@@ -30,37 +20,25 @@ const slotOf = groups.reduce<number[]>((slots, _, i) => {
 const Publications = () => (
   <Layout>
     <section className="container py-16 md:py-24 max-w-4xl">
-      <motion.h1
-        initial="hidden"
-        animate="visible"
-        custom={0}
-        variants={fadeUp}
+      <FadeUp as="h1" i={0}
         className="text-4xl font-bold mb-2"
       >
         {title}
-      </motion.h1>
-      <motion.p
-        initial="hidden"
-        animate="visible"
-        custom={1}
-        variants={fadeUp}
+      </FadeUp>
+      <FadeUp as="p" i={1}
         className="text-muted-foreground font-body mb-12"
       >
         <InlineMarkdown content={intro} />
-      </motion.p>
+      </FadeUp>
 
       <div className="space-y-14">
         {groups.map((group, g) => (
           <section key={group.heading}>
-            <motion.h2
-              initial="hidden"
-              animate="visible"
-              custom={slotOf[g]}
-              variants={fadeUp}
+            <FadeUp as="h2" i={slotOf[g]}
               className="text-sm font-semibold uppercase tracking-[0.15em] text-muted-foreground border-b border-border pb-2 mb-8"
             >
               {group.heading}
-            </motion.h2>
+            </FadeUp>
 
             <div className="space-y-10">
               {group.papers.map((paper, i) => {
@@ -68,12 +46,9 @@ const Publications = () => (
                   paper.ieeeUrl ?? paper.doiUrl ?? paper.arxivUrl ?? paper.url;
 
                 return (
-                  <motion.article
+                  <FadeUp as="article"
                     key={paper.title}
-                    initial="hidden"
-                    animate="visible"
-                    custom={slotOf[g] + 1 + i}
-                    variants={fadeUp}
+                    i={slotOf[g] + 1 + i}
                     className={`border-l-2 border-primary/30 pl-6${
                       paper.previewImg ? " grid md:grid-cols-[160px_1fr] gap-6" : ""
                     }`}
@@ -82,7 +57,7 @@ const Publications = () => (
                       (primaryUrl ? (
                         <a href={primaryUrl} target="_blank" rel="noreferrer">
                           <img
-                            src={paper.previewImg}
+                            {...responsiveImage(paper.previewImg, "(min-width: 768px) 160px, 100vw")}
                             alt={paper.title}
                             loading="lazy"
                             className="rounded-md border border-border w-full md:w-40 object-cover"
@@ -90,7 +65,7 @@ const Publications = () => (
                         </a>
                       ) : (
                         <img
-                          src={paper.previewImg}
+                          {...responsiveImage(paper.previewImg, "(min-width: 768px) 160px, 100vw")}
                           alt={paper.title}
                           loading="lazy"
                           className="rounded-md border border-border w-full md:w-40 object-cover"
@@ -143,7 +118,7 @@ const Publications = () => (
                         )}
                       </div>
                     </div>
-                  </motion.article>
+                  </FadeUp>
                 );
               })}
             </div>

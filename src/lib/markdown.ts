@@ -1,3 +1,5 @@
+import { responsiveImageAttributes } from "@/lib/images";
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -15,52 +17,76 @@ function isYoutubeUrl(input: string): boolean {
   return /(?:youtube\.com\/watch\?v=|youtu\.be\/)/.test(input.trim());
 }
 
-function renderYouTubeEmbed(input: string): string {
-  const videoId = extractYoutubeId(input);
+/**
+ * A YouTube player that costs one thumbnail until it is actually used: the
+ * real player (over a megabyte of scripts per video) is only loaded when the
+ * visitor presses play. `MarkdownContent` handles the click and swaps the
+ * button for the iframe.
+ */
+function renderYouTubePlayer(input: string, title = "YouTube video player"): string {
+  const videoId = escapeHtml(extractYoutubeId(input));
+  const safeTitle = escapeHtml(title);
+
   return `
-    <div class="my-8 overflow-hidden rounded-lg border border-border">
-      <div class="aspect-video">
-        <iframe
-          class="h-full w-full"
-          src="https://www.youtube.com/embed/${videoId}"
-          title="YouTube video player"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
-      </div>
+    <div class="overflow-hidden rounded-lg border border-border">
+      <button
+        type="button"
+        data-youtube-id="${videoId}"
+        data-youtube-title="${safeTitle}"
+        aria-label="Play video: ${safeTitle}"
+        class="group relative block aspect-video w-full bg-black"
+      >
+        <img
+          src="https://i.ytimg.com/vi/${videoId}/hqdefault.jpg"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 m-0 h-full w-full object-cover transition-opacity group-hover:opacity-80"
+        />
+        <span class="absolute inset-0 flex items-center justify-center">
+          <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-red-600 shadow-lg transition-transform group-hover:scale-110">
+            <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current" aria-hidden="true">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+          </span>
+        </span>
+      </button>
     </div>
   `;
 }
 
+/** The iframe a `renderYouTubePlayer` button turns into once it is clicked. */
+export function youTubeIframe(videoId: string, title: string): string {
+  return `
+    <iframe
+      class="aspect-video h-full w-full"
+      src="https://www.youtube.com/embed/${escapeHtml(videoId)}?autoplay=1"
+      title="${escapeHtml(title)}"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  `;
+}
+
+function renderYouTubeEmbed(input: string): string {
+  return `<div class="not-prose my-8">${renderYouTubePlayer(input)}</div>`;
+}
+
 /**
- * Renders a `:::videos` fence as a responsive grid of inline players, two per
- * row on `sm` and up. Opts out of `prose` so typography's figure margins don't
- * fight the grid gap — caption styling is applied explicitly instead.
+ * Renders a `:::videos` fence as a responsive grid of players, two per row on
+ * `sm` and up. Opts out of `prose` so typography's figure margins don't fight
+ * the grid gap — caption styling is applied explicitly instead.
  */
 function renderVideoGrid(items: { url: string; caption?: string }[]): string {
   const cells = items
-    .map(({ url, caption }) => {
-      const videoId = escapeHtml(extractYoutubeId(url));
-      const title = caption ? escapeHtml(caption) : "YouTube video player";
-
-      return `
+    .map(
+      ({ url, caption }) => `
         <figure class="m-0">
-          <div class="overflow-hidden rounded-lg border border-border">
-            <div class="aspect-video">
-              <iframe
-                class="h-full w-full"
-                src="https://www.youtube.com/embed/${videoId}"
-                title="${title}"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-              ></iframe>
-            </div>
-          </div>
+          ${renderYouTubePlayer(url, caption)}
           ${caption ? `<figcaption class="mt-3 text-sm leading-6 text-muted-foreground">${renderInline(caption)}</figcaption>` : ""}
         </figure>
-      `;
-    })
+      `,
+    )
     .join("");
 
   return `<div class="not-prose my-8 grid gap-6 sm:grid-cols-2">${cells}</div>`;
@@ -82,6 +108,8 @@ function renderYouTubePreview(url: string, label?: string): string {
         <img
           src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg"
           alt="${safeLabel}"
+          loading="lazy"
+          decoding="async"
           class="h-auto w-full transition-transform duration-300 group-hover:scale-[1.01]"
         />
         <div class="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors group-hover:bg-black/10">
@@ -122,7 +150,11 @@ export function renderInline(markdown: string): string {
   });
 
   text = escapeHtml(text);
-  text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="rounded-lg border border-border" />');
+  text = text.replace(
+    /!\[([^\]]*)\]\(([^)]+)\)/g,
+    (_, alt: string, src: string) =>
+      `<img ${responsiveImageAttributes(src, "(min-width: 768px) 720px, 100vw")} alt="${alt}" loading="lazy" decoding="async" class="rounded-lg border border-border" />`,
+  );
   text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label: string, href: string) =>
     /^https?:\/\//.test(href)
       ? `<a href="${href}" target="_blank" rel="noreferrer">${label}</a>`

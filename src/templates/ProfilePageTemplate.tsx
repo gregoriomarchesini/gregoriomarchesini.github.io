@@ -1,16 +1,8 @@
-import { motion } from "framer-motion";
+import FadeUp from "@/components/FadeUp";
 import { ExternalLink, Github, Linkedin, MapPin } from "lucide-react";
+import { responsiveImage } from "@/lib/images";
 import Layout from "@/components/Layout";
 import MarkdownContent from "@/templates/MarkdownContent";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.12, duration: 0.5, ease: "easeOut" as const },
-  }),
-};
 
 interface ProfilePageTemplateProps {
   title: string;
@@ -38,12 +30,13 @@ const ProfilePageTemplate = ({
   <Layout>
     <section className="container py-16 md:py-24">
       <div className="grid items-start gap-12 md:grid-cols-[280px_1fr] md:gap-16">
-        <motion.aside initial="hidden" animate="visible" custom={0} variants={fadeUp}>
+        <FadeUp as="aside" i={0}>
           <img
-            src={image}
+            {...responsiveImage(image, "(min-width: 768px) 280px, 100vw")}
             alt={title}
-            width={512}
-            height={640}
+            // The page's main image: fetch it first. (Lowercase because React 18
+            // doesn't know the camelCase `fetchPriority` prop yet.)
+            {...{ fetchpriority: "high" }}
             className="w-full rounded-lg object-cover shadow-lg"
           />
           <div className="mt-6 flex flex-col gap-2 text-sm text-muted-foreground">
@@ -66,18 +59,18 @@ const ProfilePageTemplate = ({
               </a>
             )}
           </div>
-        </motion.aside>
+        </FadeUp>
 
         <div className="space-y-8">
-          <motion.div initial="hidden" animate="visible" custom={1} variants={fadeUp}>
+          <FadeUp i={1}>
             <h1 className="text-4xl font-bold leading-tight md:text-5xl">{title}</h1>
             <p className="mt-2 text-lg text-muted-foreground">{role}</p>
             <p className="text-muted-foreground">{institution}</p>
-          </motion.div>
+          </FadeUp>
 
-          <motion.div initial="hidden" animate="visible" custom={2} variants={fadeUp}>
+          <FadeUp i={2}>
             <MarkdownContent content={content} />
-          </motion.div>
+          </FadeUp>
         </div>
       </div>
     </section>

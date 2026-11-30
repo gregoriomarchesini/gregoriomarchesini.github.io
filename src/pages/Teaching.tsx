@@ -1,19 +1,10 @@
-import { motion } from "framer-motion";
+import FadeUp from "@/components/FadeUp";
 import { ExternalLink, BookOpen, Play } from "lucide-react";
 import Layout from "@/components/Layout";
 import { teachingPage } from "@/content/collections";
 import InlineMarkdown from "@/templates/InlineMarkdown";
 
 const { title, intro, sections: teachingSections } = teachingPage;
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.06, duration: 0.4, ease: "easeOut" as const },
-  }),
-};
 
 function extractYoutubeId(url: string): string | null {
   const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?/]+)/);
@@ -23,16 +14,16 @@ function extractYoutubeId(url: string): string | null {
 const Teaching = () => (
   <Layout>
     <section className="container py-16 md:py-24 max-w-3xl">
-      <motion.h1 initial="hidden" animate="visible" custom={0} variants={fadeUp} className="text-4xl font-bold mb-3">
+      <FadeUp as="h1" i={0} className="text-4xl font-bold mb-3">
         {title}
-      </motion.h1>
-      <motion.p initial="hidden" animate="visible" custom={1} variants={fadeUp} className="text-muted-foreground font-body mb-12 max-w-2xl leading-relaxed">
+      </FadeUp>
+      <FadeUp as="p" i={1} className="text-muted-foreground font-body mb-12 max-w-2xl leading-relaxed">
         <InlineMarkdown content={intro} />
-      </motion.p>
+      </FadeUp>
 
       <div className="space-y-10">
         {teachingSections.map((section, si) => (
-          <motion.div key={section.heading} initial="hidden" animate="visible" custom={si + 2} variants={fadeUp}>
+          <FadeUp key={section.heading} i={si + 2}>
             <h2 className="text-lg font-bold mb-4 text-primary">{section.heading}</h2>
             <div className="space-y-4">
               {section.refs.map((ref) => {
@@ -46,6 +37,8 @@ const Teaching = () => (
                           <img
                             src={`https://img.youtube.com/vi/${videoId}/hqdefault.jpg`}
                             alt={ref.title}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover group-hover:opacity-75 transition-opacity"
                           />
                           <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
@@ -91,7 +84,7 @@ const Teaching = () => (
                 );
               })}
             </div>
-          </motion.div>
+          </FadeUp>
         ))}
       </div>
     </section>

@@ -1,18 +1,9 @@
-import { motion } from "framer-motion";
+import FadeUp from "@/components/FadeUp";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import Layout from "@/components/Layout";
 import InlineMarkdown from "@/templates/InlineMarkdown";
 import MarkdownContent from "@/templates/MarkdownContent";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.08, duration: 0.45, ease: "easeOut" as const },
-  }),
-};
 
 interface ProjectPageTemplateProps {
   title: string;
@@ -31,7 +22,7 @@ const ProjectPageTemplate = ({
 }: ProjectPageTemplateProps) => (
   <Layout>
     <section className="container max-w-3xl py-16 md:py-24">
-      <motion.div initial="hidden" animate="visible" custom={0} variants={fadeUp}>
+      <FadeUp i={0}>
         <Link
           to="/projects"
           className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
@@ -39,36 +30,24 @@ const ProjectPageTemplate = ({
           <ArrowLeft size={16} />
           Back to Projects
         </Link>
-      </motion.div>
+      </FadeUp>
 
-      <motion.h1
-        initial="hidden"
-        animate="visible"
-        custom={1}
-        variants={fadeUp}
+      <FadeUp as="h1" i={1}
         className="mb-2 text-4xl font-bold"
       >
         {title}
-      </motion.h1>
+      </FadeUp>
 
       {subtitle && (
-        <motion.p
-          initial="hidden"
-          animate="visible"
-          custom={2}
-          variants={fadeUp}
+        <FadeUp as="p" i={2}
           className="mb-8 text-muted-foreground"
         >
           {subtitle}
-        </motion.p>
+        </FadeUp>
       )}
 
       {(student || company) && (
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          custom={3}
-          variants={fadeUp}
+        <FadeUp i={3}
           className="mb-10 grid gap-4 rounded-lg border border-border bg-card p-5 sm:grid-cols-2"
         >
           {student && (
@@ -85,12 +64,12 @@ const ProjectPageTemplate = ({
               </p>
             </div>
           )}
-        </motion.div>
+        </FadeUp>
       )}
 
-      <motion.div initial="hidden" animate="visible" custom={4} variants={fadeUp}>
+      <FadeUp i={4}>
         <MarkdownContent content={content} />
-      </motion.div>
+      </FadeUp>
     </section>
   </Layout>
 );

@@ -1,91 +1,75 @@
-import { motion } from "framer-motion";
+import FadeUp from "@/components/FadeUp";
 import { ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { projects, projectsPage } from "@/content/collections";
+import { responsiveImage } from "@/lib/images";
 import InlineMarkdown from "@/templates/InlineMarkdown";
 import MarkdownContent from "@/templates/MarkdownContent";
 
 const { title, intro } = projectsPage;
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.08, duration: 0.45, ease: "easeOut" as const },
-  }),
-};
-
 const Projects = () => (
   <Layout>
     <section className="container py-16 md:py-24 max-w-4xl">
-      <motion.h1 initial="hidden" animate="visible" custom={0} variants={fadeUp} className="text-4xl font-bold mb-2">
+      <FadeUp as="h1" i={0} className="text-4xl font-bold mb-2">
         {title}
-      </motion.h1>
+      </FadeUp>
 
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        custom={1}
-        variants={fadeUp}
+      <FadeUp i={1}
         className="mb-12"
       >
         <MarkdownContent content={intro} className="prose-p:my-3 prose-p:text-muted-foreground" />
-      </motion.div>
+      </FadeUp>
 
       {["thesis", "explore"].map((cat) => (
         <div key={cat} className="mb-12">
-          <motion.h2
-            initial="hidden"
-            animate="visible"
-            custom={2}
-            variants={fadeUp}
+          <FadeUp as="h2" i={2}
             className="text-sm font-body font-semibold tracking-wider uppercase text-primary mb-6"
           >
             {cat}
-          </motion.h2>
+          </FadeUp>
           <div className="grid sm:grid-cols-2 gap-6">
             {projects
               .filter((p) => p.category === cat)
               .map((project, i) => (
-                <motion.div
+                <FadeUp
                   key={project.title}
-                  initial="hidden"
-                  animate="visible"
-                  custom={i + 3}
-                  variants={fadeUp}
+                  i={i + 3}
                   className="group overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-lg"
                 >
-                  <Link to={`/projects/${project.slug}`}>
+                  {/* The link stops before the details below: the company can
+                      itself be a link, and links can't be nested. */}
+                  <Link to={`/projects/${project.slug}`} className="block">
                     <img
-                      src={project.img}
+                      {...responsiveImage(project.img, "(min-width: 640px) 400px, 100vw")}
                       alt={project.title}
                       loading="lazy"
+                      decoding="async"
                       className="h-40 w-full object-cover"
                     />
-                    <div className="p-4">
-                      <h3 className="flex items-center gap-1.5 text-sm font-bold leading-snug transition-colors group-hover:text-primary">
-                        {project.title}
-                        <ExternalLink size={12} className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
-                      </h3>
-                      {(project.student || project.company) && (
-                        <p className="mt-2 text-xs font-body leading-5 text-muted-foreground">
-                          {project.student && (
-                            <span className="text-foreground/85">{project.student}</span>
-                          )}
-                          {project.student && project.company && <br />}
-                          {project.company && <InlineMarkdown content={project.company} />}
-                        </p>
-                      )}
-                      {project.status && (
-                        <span className="mt-2 inline-block rounded-full bg-primary/10 px-3 py-0.5 text-xs font-medium text-primary font-body">
-                          {project.status}
-                        </span>
-                      )}
-                    </div>
+                    <h3 className="flex items-center gap-1.5 px-4 pt-4 text-sm font-bold leading-snug transition-colors group-hover:text-primary">
+                      {project.title}
+                      <ExternalLink size={12} className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+                    </h3>
                   </Link>
-                </motion.div>
+                  <div className="px-4 pb-4">
+                    {(project.student || project.company) && (
+                      <p className="mt-2 text-xs font-body leading-5 text-muted-foreground">
+                        {project.student && (
+                          <span className="text-foreground/85">{project.student}</span>
+                        )}
+                        {project.student && project.company && <br />}
+                        {project.company && <InlineMarkdown content={project.company} />}
+                      </p>
+                    )}
+                    {project.status && (
+                      <span className="mt-2 inline-block rounded-full bg-primary/10 px-3 py-0.5 text-xs font-medium text-primary font-body">
+                        {project.status}
+                      </span>
+                    )}
+                  </div>
+                </FadeUp>
               ))}
           </div>
         </div>

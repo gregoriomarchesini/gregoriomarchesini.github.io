@@ -37,6 +37,17 @@ Blog posts and project pages are auto-discovered from those folders, so adding a
 
 This way the meaningful text lives in Markdown, like a README, and the React app is only responsible for presentation.
 
+### Images and videos
+
+- **Images:** drop the original JPG or PNG into `public/assets/img/` and refer to it by that path (`/assets/img/my-photo.jpg`), in frontmatter or as `![caption](/assets/img/my-photo.jpg)`. You never need to resize or convert it: the dev server and the build create small WebP versions automatically (in `public/assets/img-opt/`, which is git-ignored) and each visitor downloads only the size their screen needs.
+- **Videos:** `@[youtube](https://youtu.be/...)` or a `:::videos` list. Only a thumbnail is loaded; the YouTube player itself starts when the visitor presses play.
+
+### How the site stays fast
+
+- `npm run build` also *prerenders* every page to its own HTML file (`scripts/prerender.mjs`), so visitors see content before any JavaScript runs. New blog posts and projects are picked up automatically; a brand-new top-level page needs a route in `src/App.tsx` and a line in `staticRoutes` in `src/entry-server.tsx`.
+- Entrance animations are plain CSS: wrap an element in `<FadeUp i={n}>` (`src/components/FadeUp.tsx`).
+- Fonts are bundled with the site instead of being fetched from Google Fonts.
+
 ## Local development
 
 ### Prerequisites
