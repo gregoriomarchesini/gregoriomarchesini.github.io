@@ -46,8 +46,3 @@ Predictive Control
 Robotics
 Signal Temporal Logic
 :::
-
-## News
-
-- **Jun 2025** Our latest publication ["Sampling-Based Planning Under STL Specifications: A Forward Invariance Approach"](https://arxiv.org/abs/2506.10739) is now available.
-- **Apr 2025** Our latest publication ["A Communication Consistent Approach to Signal Temporal Logic Task Decomposition in Multi-Agent Systems"](https://arxiv.org/abs/2410.12563) is now available.
