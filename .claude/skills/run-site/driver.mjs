@@ -19,7 +19,7 @@ const routes = args.filter((a) => a.startsWith("/"));
 
 // Static routes from src/App.tsx. The dynamic one (/projects/:slug) is
 // discovered by scraping its index page below.
-const STATIC = ["/", "/publications", "/projects", "/cv", "/teaching", "/art-gallery", "/demos/free-flyer-pushing"];
+const STATIC = ["/", "/publications", "/projects", "/cv", "/teaching", "/art-gallery", "/demos/free-flyer-pushing", "/demos/stl-decomposition"];
 
 const up = async () => {
   try {

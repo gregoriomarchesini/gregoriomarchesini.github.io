@@ -26,6 +26,8 @@ Mostly guided by a strong passion for mathematics and its application in robotic
 
 @[demo](free-flyer-pushing)
 
+@[demo](stl-decomposition)
+
 ## My Research in Videos
 
 :::videos

@@ -30,14 +30,14 @@ npm install
 
 ## Run (agent path)
 
-One command — starts the dev server, drives all 7 routes, tears the server down:
+One command — starts the dev server, drives all 8 routes, tears the server down:
 
 ```bash
 node .claude/skills/run-site/driver.mjs --serve
 ```
 
 ```
-driving http://localhost:8080 (8 routes)
+driving http://localhost:8080 (9 routes)
 
    1700 chars  Gregorio Marchesini    /
    3574 chars  Publications           /publications
@@ -83,7 +83,7 @@ Useless headless — nothing opens a window. Use the driver.
 ```bash
 npm run build       # → dist/: client bundle, then SSR bundle, then scripts/prerender.mjs writes one .html per route
 npx tsc --noEmit    # vite build does NOT typecheck; run this separately
-npm run test        # vitest, 4 files / 22 tests
+npm run test        # vitest, 5 files / 28 tests
 npm run lint        # 5 errors, 7 warnings — ALL pre-existing, see Gotchas
 ```
 
@@ -125,9 +125,11 @@ npm run lint        # 5 errors, 7 warnings — ALL pre-existing, see Gotchas
   than the usual inline heredoc.
 - **Content lives in markdown, not TSX.** `src/content/pages/*.md` (about,
   publications, cv, teaching) and `src/content/projects/*.md`. Page `.tsx` files
-  are formatting only. The exception is `/demos/free-flyer-pushing`, a canvas
-  game whose code is in `src/lib/pushing/`; it needs a running browser, so the
-  driver is the only check that exercises it.
+  are formatting only. The exceptions are the canvas demos
+  `/demos/free-flyer-pushing` (`src/lib/pushing/`) and `/demos/stl-decomposition`
+  (`src/lib/decomposition/`); they need a running browser, so the driver is the
+  only check that exercises them. Both are also embedded on `/` through the
+  `@[demo](name)` lines in `about.md` (see `ProfilePageTemplate.tsx`).
 
 ## Troubleshooting
 

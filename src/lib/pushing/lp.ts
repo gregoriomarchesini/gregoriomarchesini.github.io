@@ -11,11 +11,17 @@
  */
 
 const TOL = 1e-9;
-const MAX_PIVOTS = 500;
+const MAX_PIVOTS = 2000;
 
 export interface LPResult {
   x: number[];
   cost: number;
+  /**
+   * Lagrange multipliers of the rows, one per constraint, non-negative: the
+   * reduced costs of the slack columns at the optimum, so that
+   * cost = c · x and d(cost)/d(b_i) = -duals[i].
+   */
+  duals: number[];
 }
 
 function pivot(T: number[][], basis: number[], r: number, c: number, N: number) {
@@ -42,14 +48,26 @@ function setObjective(T: number[][], basis: number[], cost: (j: number) => numbe
   }
 }
 
-/** Runs simplex iterations to optimality; false when the program is unbounded. */
+/**
+ * Runs simplex iterations to optimality; false when the program is unbounded.
+ * The entering column is the most negative reduced cost (Dantzig's rule),
+ * which needs few pivots in practice; after many pivots it switches to Bland's
+ * rule, which cannot cycle.
+ */
 function iterate(T: number[][], basis: number[], allowed: boolean[], m: number, N: number): boolean {
+  const blandAfter = 3 * (m + N);
   for (let iter = 0; iter < MAX_PIVOTS; iter++) {
     let enter = -1;
+    let most = -TOL;
     for (let j = 0; j < N; j++) {
-      if (allowed[j] && T[m][j] < -TOL) {
+      if (!allowed[j] || T[m][j] >= -TOL) continue;
+      if (iter >= blandAfter) {
         enter = j;
         break;
+      }
+      if (T[m][j] < most) {
+        most = T[m][j];
+        enter = j;
       }
     }
     if (enter < 0) return true;
@@ -121,5 +139,7 @@ export function solveLP(c: number[], A: number[][], b: number[]): LPResult | nul
 
   const x = new Array(n).fill(0);
   for (let i = 0; i < m; i++) if (basis[i] < n) x[basis[i]] = T[i][N];
-  return { x, cost: -T[m][N] };
+  const duals = new Array(m);
+  for (let i = 0; i < m; i++) duals[i] = Math.max(0, T[m][n + i]);
+  return { x, cost: -T[m][N], duals };
 }

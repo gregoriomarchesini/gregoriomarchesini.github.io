@@ -11,6 +11,7 @@ const staticRoutes = [
   "/teaching",
   "/art-gallery",
   "/demos/free-flyer-pushing",
+  "/demos/stl-decomposition",
 ];
 
 /** Every URL of the site. Projects are discovered from the markdown. */

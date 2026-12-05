@@ -7,6 +7,7 @@ import CV from "./pages/CV.tsx";
 import Teaching from "./pages/Teaching.tsx";
 import ArtGallery from "./pages/ArtGallery.tsx";
 import PushingDemo from "./pages/PushingDemo.tsx";
+import DecompositionDemo from "./pages/DecompositionDemo.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 /**
@@ -26,6 +27,7 @@ const App = () => (
     <Route path="/teaching" element={<Teaching />} />
     <Route path="/art-gallery" element={<ArtGallery />} />
     <Route path="/demos/free-flyer-pushing" element={<PushingDemo />} />
+    <Route path="/demos/stl-decomposition" element={<DecompositionDemo />} />
     <Route path="*" element={<NotFound />} />
   </Routes>
 );
