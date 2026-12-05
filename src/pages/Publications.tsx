@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { Check, Code2, Copy, ExternalLink, FileText, Quote, Video } from "lucide-react";
+import { Check, Code2, Copy, ExternalLink, FileText, Gamepad2, Quote, Video } from "lucide-react";
+import { Link } from "react-router-dom";
 import FadeUp from "@/components/FadeUp";
 import Layout from "@/components/Layout";
 import { publicationsPage, type Paper } from "@/content/collections";
@@ -138,6 +139,16 @@ const PaperEntry = ({ paper, heading, i }: { paper: Paper; heading: string; i: n
               Video
             </LinkButton>
           )}
+          {paper.demoUrl &&
+            (paper.demoUrl.startsWith("/") ? (
+              <Link to={paper.demoUrl} className={buttonClass}>
+                <Gamepad2 size={13} /> Demo
+              </Link>
+            ) : (
+              <LinkButton href={paper.demoUrl} icon={<Gamepad2 size={13} />}>
+                Demo
+              </LinkButton>
+            ))}
           <button
             type="button"
             onClick={() => setShowBib((v) => !v)}

@@ -54,6 +54,8 @@ export interface Paper {
   short?: string;
   codeUrl?: string;
   videoUrl?: string;
+  /** Interactive demo; a site-relative path opens in the same tab. */
+  demoUrl?: string;
   /** One short line under the venue, e.g. an award or an equal-contribution mark. */
   note?: string;
 }
@@ -162,6 +164,7 @@ function parsePaper(item: RecordItem): Paper {
     short: item.short,
     codeUrl: item.code,
     videoUrl: item.video,
+    demoUrl: item.demo,
     note: item.note,
   };
 }

@@ -30,18 +30,17 @@ npm install
 
 ## Run (agent path)
 
-One command — starts the dev server, drives all 10 routes, tears the server down:
+One command — starts the dev server, drives all 7 routes, tears the server down:
 
 ```bash
 node .claude/skills/run-site/driver.mjs --serve
 ```
 
 ```
-driving http://localhost:8080 (10 routes)
+driving http://localhost:8080 (8 routes)
 
-   1508 chars  Gregorio Marchesini    /
-    328 chars  Blog                   /blog
-    726 chars  Publications           /publications
+   1700 chars  Gregorio Marchesini    /
+   3574 chars  Publications           /publications
     ...
 ✓ all routes rendered, no console/page errors
 ```
@@ -64,9 +63,9 @@ node .claude/skills/run-site/driver.mjs /publications
 lsof -ti:8080 -sTCP:LISTEN | xargs -r kill    # npm does not forward SIGTERM; kill the listener
 ```
 
-The no-argument run also scrapes `/blog` and `/projects` for one real post and
-one real project slug, so the two detail templates that render markdown *bodies*
-(`BlogPostTemplate`, `ProjectPageTemplate`) get covered — not just the index pages.
+The no-argument run also scrapes `/projects` for one real project slug, so the
+detail template that renders markdown *bodies* (`ProjectPageTemplate`) gets
+covered — not just the index page.
 
 **Always look at a screenshot after a visual change.** A route can report a
 healthy `h1` and plenty of characters while looking wrong.
@@ -84,7 +83,7 @@ Useless headless — nothing opens a window. Use the driver.
 ```bash
 npm run build       # → dist/: client bundle, then SSR bundle, then scripts/prerender.mjs writes one .html per route
 npx tsc --noEmit    # vite build does NOT typecheck; run this separately
-npm run test        # vitest, 2 files / 8 tests
+npm run test        # vitest, 4 files / 22 tests
 npm run lint        # 5 errors, 7 warnings — ALL pre-existing, see Gotchas
 ```
 
@@ -125,9 +124,10 @@ npm run lint        # 5 errors, 7 warnings — ALL pre-existing, see Gotchas
 - **`chromium-cli` is not available here.** That's why this driver exists rather
   than the usual inline heredoc.
 - **Content lives in markdown, not TSX.** `src/content/pages/*.md` (about,
-  publications, coding, cv, teaching), `src/content/projects/*.md`,
-  `src/content/blog/<year>/*.md`. Page `.tsx` files are formatting only. There is
-  no `siteContent.tsx` — it was removed.
+  publications, cv, teaching) and `src/content/projects/*.md`. Page `.tsx` files
+  are formatting only. The exception is `/demos/free-flyer-pushing`, a canvas
+  game whose code is in `src/lib/pushing/`; it needs a running browser, so the
+  driver is the only check that exercises it.
 
 ## Troubleshooting
 

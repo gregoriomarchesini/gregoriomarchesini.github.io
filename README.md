@@ -9,6 +9,7 @@ The site is now organized so that writing and layout live in different places:
 - `src/templates/` - reusable page templates
 - `src/content/pages/` - Markdown content for standalone pages such as the homepage/about page
 - `src/content/projects/` - Markdown project pages
+- `src/lib/pushing/` - the planar pushing controller behind the interactive demo at `/demos/free-flyer-pushing` (LP solver, barrier, hybrid automaton, game and renderer), with closed-loop tests in `src/test/pushing.test.ts`
 - `src/pages/` - route components that connect content to templates
 - `public/assets/img/` - images used by the site
 

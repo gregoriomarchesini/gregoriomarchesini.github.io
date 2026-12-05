@@ -12,6 +12,7 @@ Each paper is a `- key: value` record. Fields:
   doi, ieee, arxiv, url         links (ieee replaces the DOI button when both are set)
   code                          link to the code repository
   video                         link to a video
+  demo                          link to an interactive demo (site path or URL)
   note                          one short line under the venue (e.g. awards, equal contribution)
   preview                       image path; papers without one get a venue tile
 The BibTeX shown under "Cite" is generated from these fields.
@@ -104,6 +105,7 @@ The BibTeX shown under "Cite" is generated from these fields.
   short: arXiv
   year: 2026
   arxiv: https://arxiv.org/abs/2609.24376
+  demo: /demos/free-flyer-pushing
   preview: /assets/img/publication_preview/free_flyer_transport.png
 
 - title: STL-GCS: A Planner-Controller Framework for Signal Temporal Logic via Graphs of Time-varying Convex Sets
