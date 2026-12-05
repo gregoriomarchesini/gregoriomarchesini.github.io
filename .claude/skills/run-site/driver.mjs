@@ -17,9 +17,9 @@ const serve = args.includes("--serve");
 const full = args.includes("--full");
 const routes = args.filter((a) => a.startsWith("/"));
 
-// Static routes from src/App.tsx. Dynamic ones (/blog/:year/:slug,
-// /projects/:slug) are discovered by scraping their index pages below.
-const STATIC = ["/", "/blog", "/publications", "/projects", "/coding", "/cv", "/teaching", "/art-gallery"];
+// Static routes from src/App.tsx. The dynamic one (/projects/:slug) is
+// discovered by scraping its index page below.
+const STATIC = ["/", "/publications", "/projects", "/cv", "/teaching", "/art-gallery"];
 
 const up = async () => {
   try {
@@ -111,13 +111,11 @@ const visit = async (route) => {
 let targets = routes.length ? routes : STATIC;
 
 if (!routes.length) {
-  // Discover one real blog post and one real project so the detail templates
-  // (which render markdown bodies) are covered too.
-  await page.goto(`${ORIGIN}/blog`, { waitUntil: "networkidle" });
-  const post = await page.getAttribute('a[href^="/blog/"]', "href");
+  // Discover one real project so the detail template (which renders a
+  // markdown body) is covered too.
   await page.goto(`${ORIGIN}/projects`, { waitUntil: "networkidle" });
   const project = await page.getAttribute('a[href^="/projects/"]', "href");
-  targets = [...STATIC, post, project].filter(Boolean);
+  targets = [...STATIC, project].filter(Boolean);
 }
 
 console.log(`\ndriving ${ORIGIN} (${targets.length} routes)\n`);

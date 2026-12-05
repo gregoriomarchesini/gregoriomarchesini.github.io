@@ -8,7 +8,6 @@ The site is now organized so that writing and layout live in different places:
 
 - `src/templates/` - reusable page templates
 - `src/content/pages/` - Markdown content for standalone pages such as the homepage/about page
-- `src/content/blog/` - Markdown blog posts
 - `src/content/projects/` - Markdown project pages
 - `src/pages/` - route components that connect content to templates
 - `public/assets/img/` - images used by the site
@@ -17,7 +16,7 @@ The site is now organized so that writing and layout live in different places:
 
 1. Edit Markdown in `src/content/...`
 2. Keep layout changes inside `src/templates/...` or `src/pages/...`
-3. Avoid editing generated files in `public/blog/...` and `public/projects/...`
+3. Avoid editing generated files in `public/projects/...`
 
 ### Example
 
@@ -25,15 +24,15 @@ If you want to update your bio, edit:
 
 - `src/content/pages/about.md`
 
-If you want to add or revise a blog post, edit:
+If you want to add a paper, edit:
 
-- `src/content/blog/<year>/<slug>.md`
+- `src/content/pages/publications.md`
 
 If you want to update a project page, edit:
 
 - `src/content/projects/<slug>.md`
 
-Blog posts and project pages are auto-discovered from those folders, so adding a new file there is the main step. You should only touch code if you want a new layout or a new content type.
+Project pages are auto-discovered from that folder, so adding a new file there is the main step. You should only touch code if you want a new layout or a new content type.
 
 This way the meaningful text lives in Markdown, like a README, and the React app is only responsible for presentation.
 
@@ -44,7 +43,7 @@ This way the meaningful text lives in Markdown, like a README, and the React app
 
 ### How the site stays fast
 
-- `npm run build` also *prerenders* every page to its own HTML file (`scripts/prerender.mjs`), so visitors see content before any JavaScript runs. New blog posts and projects are picked up automatically; a brand-new top-level page needs a route in `src/App.tsx` and a line in `staticRoutes` in `src/entry-server.tsx`.
+- `npm run build` also *prerenders* every page to its own HTML file (`scripts/prerender.mjs`), so visitors see content before any JavaScript runs. New projects are picked up automatically; a brand-new top-level page needs a route in `src/App.tsx` and a line in `staticRoutes` in `src/entry-server.tsx`.
 - Entrance animations are plain CSS: wrap an element in `<FadeUp i={n}>` (`src/components/FadeUp.tsx`).
 - Fonts are bundled with the site instead of being fetched from Google Fonts.
 

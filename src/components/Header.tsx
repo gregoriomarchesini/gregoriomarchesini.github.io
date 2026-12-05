@@ -6,10 +6,8 @@ const navItems = [
   { label: "About", path: "/" },
   { label: "Publications", path: "/publications" },
   { label: "Projects", path: "/projects" },
-  { label: "Coding", path: "/coding" },
   { label: "CV", path: "/cv" },
   { label: "Teaching", path: "/teaching" },
-  { label: "Blog", path: "/blog" },
   { label: "Art Gallery", path: "/art-gallery" },
 ];
 

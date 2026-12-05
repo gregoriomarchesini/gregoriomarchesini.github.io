@@ -1,4 +1,4 @@
-import { optionalList, parseFrontmatter, requiredField } from "@/lib/frontmatter";
+import { parseFrontmatter, requiredField } from "@/lib/frontmatter";
 import {
   parseRecordSections,
   sectionItems,
@@ -7,7 +7,6 @@ import {
 } from "@/lib/recordList";
 
 import aboutRaw from "./pages/about.md?raw";
-import codingRaw from "./pages/coding.md?raw";
 import cvRaw from "./pages/cv.md?raw";
 import projectsPageRaw from "./pages/projects.md?raw";
 import publicationsRaw from "./pages/publications.md?raw";
@@ -23,16 +22,6 @@ export interface AboutPage {
   scholarUrl: string;
   /** Optional: the profile link renders only when about.md sets linkedinUrl. */
   linkedinUrl?: string;
-  content: string;
-}
-
-export interface BlogPostDocument {
-  title: string;
-  date: string;
-  readTime?: string;
-  tags: string[];
-  year: string;
-  slug: string;
   content: string;
 }
 
@@ -61,12 +50,12 @@ export interface Paper {
   ieeeUrl?: string;
   url?: string;
   previewImg?: string;
-}
-
-export interface Repo {
-  name: string;
-  url: string;
-  description: string;
+  /** Badge next to the year, e.g. "TAC" or "arXiv". */
+  short?: string;
+  codeUrl?: string;
+  videoUrl?: string;
+  /** One short line under the venue, e.g. an award or an equal-contribution mark. */
+  note?: string;
 }
 
 export interface Reference {
@@ -111,12 +100,6 @@ export interface CvVolunteer {
   description: string;
 }
 
-const blogFiles = import.meta.glob("./blog/**/*.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-}) as Record<string, string>;
-
 const projectFiles = import.meta.glob("./projects/*.md", {
   query: "?raw",
   import: "default",
@@ -135,20 +118,6 @@ function parseAboutPage(raw: string): AboutPage {
     githubUrl: requiredField(attributes, "githubUrl"),
     scholarUrl: requiredField(attributes, "scholarUrl"),
     linkedinUrl: attributes.linkedinUrl,
-    content: body,
-  };
-}
-
-function parseBlogPost(raw: string): BlogPostDocument {
-  const { attributes, body } = parseFrontmatter(raw);
-
-  return {
-    title: requiredField(attributes, "title"),
-    date: requiredField(attributes, "date"),
-    readTime: attributes.readTime,
-    tags: optionalList(attributes.tags),
-    year: requiredField(attributes, "year"),
-    slug: requiredField(attributes, "slug"),
     content: body,
   };
 }
@@ -173,7 +142,8 @@ function parseProject(raw: string): ProjectDocument {
 /** Splits a page file into its frontmatter, intro prose and record sections. */
 function parsePage(raw: string) {
   const { attributes, body } = parseFrontmatter(raw);
-  const intro = body.split(/^#{1,6}\s+/m)[0].trim();
+  // HTML comments are editing notes for whoever maintains the file, not page text.
+  const intro = body.split(/^#{1,6}\s+/m)[0].replace(/<!--[\s\S]*?-->/g, "").trim();
 
   return { attributes, intro, sections: parseRecordSections(body) };
 }
@@ -189,14 +159,10 @@ function parsePaper(item: RecordItem): Paper {
     ieeeUrl: item.ieee,
     url: item.url,
     previewImg: item.preview,
-  };
-}
-
-function parseRepo(item: RecordItem): Repo {
-  return {
-    name: requiredField(item, "name"),
-    url: requiredField(item, "url"),
-    description: requiredField(item, "description"),
+    short: item.short,
+    codeUrl: item.code,
+    videoUrl: item.video,
+    note: item.note,
   };
 }
 
@@ -230,17 +196,6 @@ export const publicationsPage = (() => {
       heading: section.heading,
       papers: section.items.map(parsePaper),
     })),
-  };
-})();
-
-export const codingPage = (() => {
-  const { attributes, intro, sections } = parsePage(codingRaw);
-
-  return {
-    title: requiredField(attributes, "title"),
-    githubUrl: requiredField(attributes, "githubUrl"),
-    intro,
-    repos: sectionItems(sections, "Repositories").map(parseRepo),
   };
 })();
 
@@ -297,10 +252,6 @@ export const teachingPage = (() => {
     })),
   };
 })();
-
-export const blogPosts: BlogPostDocument[] = Object.values(blogFiles)
-  .map(parseBlogPost)
-  .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
 export const projects: ProjectDocument[] = Object.values(projectFiles)
   .map(parseProject)
