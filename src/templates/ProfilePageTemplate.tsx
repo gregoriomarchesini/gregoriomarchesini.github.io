@@ -82,9 +82,9 @@ const ProfilePageTemplate = ({
                 <div className="mb-10">
                   <PushingGameEmbed compact />
                   <p className="mt-3 font-body text-sm text-muted-foreground">
-                    A playable version of the controller in my{" "}
+                    A playable version of the controller from{" "}
                     <a href="https://arxiv.org/abs/2609.24376" target="_blank" rel="noreferrer" className="text-primary hover:underline">
-                      free-flyer transportation paper
+                      <em>Multi-Agent Transportation of Free-Flyers in Microgravity Via Pushing Interaction Under Human-in-the-Loop Control</em>
                     </a>
                     : push the drifting target into the goal while a control barrier keeps it off the obstacle.{" "}
                     <Link to="/demos/free-flyer-pushing" className="text-primary hover:underline">
