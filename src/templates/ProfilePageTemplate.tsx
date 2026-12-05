@@ -3,6 +3,14 @@ import { ExternalLink, Github, Linkedin, MapPin } from "lucide-react";
 import { responsiveImage } from "@/lib/images";
 import Layout from "@/components/Layout";
 import MarkdownContent from "@/templates/MarkdownContent";
+import PushingGameEmbed from "@/components/PushingGameEmbed";
+import { Link } from "react-router-dom";
+
+/**
+ * A line `@[demo](free-flyer-pushing)` in about.md places the interactive
+ * pushing demo there, between the surrounding markdown.
+ */
+const DEMO_DIRECTIVE = /^@\[demo\]\(free-flyer-pushing\)\s*$/m;
 
 interface ProfilePageTemplateProps {
   title: string;
@@ -68,9 +76,26 @@ const ProfilePageTemplate = ({
             <p className="text-muted-foreground">{institution}</p>
           </FadeUp>
 
-          <FadeUp i={2}>
-            <MarkdownContent content={content} />
-          </FadeUp>
+          {content.split(DEMO_DIRECTIVE).map((part, i) => (
+            <FadeUp key={i} i={2 + i}>
+              {i > 0 && (
+                <div className="mb-10">
+                  <PushingGameEmbed compact />
+                  <p className="mt-3 font-body text-sm text-muted-foreground">
+                    A playable version of the controller in my{" "}
+                    <a href="https://arxiv.org/abs/2609.24376" target="_blank" rel="noreferrer" className="text-primary hover:underline">
+                      free-flyer transportation paper
+                    </a>
+                    : push the drifting target into the goal while a control barrier keeps it off the obstacle.{" "}
+                    <Link to="/demos/free-flyer-pushing" className="text-primary hover:underline">
+                      Full demo with the controller readout →
+                    </Link>
+                  </p>
+                </div>
+              )}
+              {part.trim() && <MarkdownContent content={part} />}
+            </FadeUp>
+          ))}
         </div>
       </div>
     </section>

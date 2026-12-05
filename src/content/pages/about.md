@@ -22,6 +22,10 @@ Mostly guided by a strong passion for mathematics and its application in robotic
 >
 > - Walt Whitman
 
+## Play With My Research
+
+@[demo](free-flyer-pushing)
+
 ## My Research in Videos
 
 :::videos
