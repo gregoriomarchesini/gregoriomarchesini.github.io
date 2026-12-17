@@ -34,6 +34,7 @@ export interface ProjectDocument {
   order: number;
   status?: string;
   student?: string;
+  cosupervisor?: string;
   /** Organisation that hosted or supported the project. */
   company?: string;
   content: string;
@@ -136,6 +137,7 @@ function parseProject(raw: string): ProjectDocument {
     order: Number(attributes.order ?? "999"),
     status: attributes.status,
     student: attributes.student,
+    cosupervisor: attributes.cosupervisor,
     company: attributes.company,
     content: body,
   };

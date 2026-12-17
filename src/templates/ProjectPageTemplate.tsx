@@ -9,6 +9,7 @@ interface ProjectPageTemplateProps {
   title: string;
   subtitle?: string;
   student?: string;
+  cosupervisor?: string;
   company?: string;
   content: string;
 }
@@ -17,6 +18,7 @@ const ProjectPageTemplate = ({
   title,
   subtitle,
   student,
+  cosupervisor,
   company,
   content,
 }: ProjectPageTemplateProps) => (
@@ -46,7 +48,7 @@ const ProjectPageTemplate = ({
         </FadeUp>
       )}
 
-      {(student || company) && (
+      {(student || cosupervisor || company) && (
         <FadeUp i={3}
           className="mb-10 grid gap-4 rounded-lg border border-border bg-card p-5 sm:grid-cols-2"
         >
@@ -54,6 +56,12 @@ const ProjectPageTemplate = ({
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-primary">Student</p>
               <p className="mt-1 text-sm text-foreground/85">{student}</p>
+            </div>
+          )}
+          {cosupervisor && (
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-primary">Co-supervisor</p>
+              <p className="mt-1 text-sm text-foreground/85">{cosupervisor}</p>
             </div>
           )}
           {company && (

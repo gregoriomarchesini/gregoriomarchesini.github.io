@@ -141,6 +141,27 @@ function renderIframeEmbed(input: string): string {
   `;
 }
 
+/**
+ * A self-hosted video (`@[video](/assets/video/foo.mp4)`). Nothing but the
+ * poster is downloaded until the visitor presses play. The poster is optional:
+ * `@[video](/assets/video/foo.mp4 /assets/img/foo_poster.jpg)`.
+ */
+function renderVideoEmbed(input: string): string {
+  const [src, poster] = input.trim().split(/\s+/);
+  return `
+    <div class="not-prose my-8 overflow-hidden rounded-lg border border-border">
+      <video
+        class="block aspect-video w-full bg-black"
+        src="${escapeHtml(src)}"
+        ${poster ? `poster="${escapeHtml(poster)}"` : ""}
+        controls
+        playsinline
+        preload="${poster ? "none" : "metadata"}"
+      ></video>
+    </div>
+  `;
+}
+
 export function renderInline(markdown: string): string {
   const codeTokens: string[] = [];
   let text = markdown.replace(/`([^`]+)`/g, (_, code: string) => {
@@ -205,7 +226,7 @@ function isBlockBoundary(line: string): boolean {
     isTableRow(line) ||
     isUnorderedList(line) ||
     isOrderedList(line) ||
-    /^@\[(youtube|iframe)\]\((.+)\)$/.test(line.trim()) ||
+    /^@\[(youtube|iframe|video)\]\((.+)\)$/.test(line.trim()) ||
     /^---+$/.test(line.trim())
   );
 }
@@ -224,10 +245,11 @@ export function renderMarkdown(markdown: string): string {
       continue;
     }
 
-    if (/^@\[(youtube|iframe)\]\((.+)\)$/.test(trimmed)) {
-      const match = trimmed.match(/^@\[(youtube|iframe)\]\((.+)\)$/);
+    if (/^@\[(youtube|iframe|video)\]\((.+)\)$/.test(trimmed)) {
+      const match = trimmed.match(/^@\[(youtube|iframe|video)\]\((.+)\)$/);
       if (match) {
-        html.push(match[1] === "youtube" ? renderYouTubeEmbed(match[2]) : renderIframeEmbed(match[2]));
+        const render = { youtube: renderYouTubeEmbed, iframe: renderIframeEmbed, video: renderVideoEmbed }[match[1]];
+        if (render) html.push(render(match[2]));
       }
       index += 1;
       continue;
