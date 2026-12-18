@@ -24,6 +24,8 @@ Mostly guided by a strong passion for mathematics and its application in robotic
 
 ## Play With My Research
 
+@[demo](kpiece-stl)
+
 @[demo](free-flyer-pushing)
 
 @[demo](stl-decomposition)

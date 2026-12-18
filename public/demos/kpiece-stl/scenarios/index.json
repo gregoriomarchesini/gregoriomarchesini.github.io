@@ -1,0 +1,22 @@
+[
+ {
+  "name": "inspection_round",
+  "system": "double_integrator",
+  "speed": 1
+ },
+ {
+  "name": "gate_recharge_land",
+  "system": "quadrotor",
+  "speed": 0.8
+ },
+ {
+  "name": "warehouse_wifi_pick_dock",
+  "system": "differential_drive",
+  "speed": 0.5
+ },
+ {
+  "name": "panda_pick_inspect_place",
+  "system": "manipulator",
+  "speed": 0.25
+ }
+]
